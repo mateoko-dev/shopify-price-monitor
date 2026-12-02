@@ -56,8 +56,10 @@ for (const v of variants) {
   }
 }
 
+// Free gifts bundled with a purchase show up as price 0 with a "value" compare-at price.
+// They are not discounts, so only paid variants are ranked.
 const deepest = variants
-  .filter((v) => v.available && v.compare_at_price && Number(v.compare_at_price) > Number(v.price))
+  .filter((v) => v.available && Number(v.price) > 0 && v.compare_at_price && Number(v.compare_at_price) > Number(v.price))
   .map((v) => ({ v, disc: (1 - v.price / v.compare_at_price) * 100 }))
   .sort((a, b) => b.disc - a.disc)
   .slice(0, 15);
