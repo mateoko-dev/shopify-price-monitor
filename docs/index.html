@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Competitor Price Monitor — Bikes</title>
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--muted:#78716c;--line:#e7e5e4;--down:#15803d;--up:#b91c1c;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0a09;--fg:#f5f5f4;--muted:#a8a29e;--line:#292524;--down:#4ade80;--up:#f87171;--card:#1c1917}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 64px}h1{font-size:26px;margin:0 0 4px}h2{font-size:17px;margin:40px 0 12px}
+.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.big{font-size:24px;font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}a{color:inherit}.down{color:var(--down)}.up{color:var(--up)}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:10px}
+</style></head><body><main>
+<h1>Competitor Price Monitor</h1>
+<div class="muted">Demo: 3 e-bike &amp; bicycle stores on Shopify · 4,305 variants tracked daily · updated 2026-12-02 09:53 UTC</div>
+
+<div class="grid">
+<div class="card"><div class="muted">State Bicycle Co.</div><div class="big">2,776</div>
+<div class="muted">2199 in stock · 2107 on sale · avg −17%</div></div>
+<div class="card"><div class="muted">Lectric eBikes</div><div class="big">596</div>
+<div class="muted">579 in stock · 271 on sale · avg −29%</div></div>
+<div class="card"><div class="muted">Aventon</div><div class="big">933</div>
+<div class="muted">862 in stock · 85 on sale · avg −12%</div></div>
+</div>
+
+<h2>Price changes, last 30 days</h2>
+<div class="empty muted">No price changes yet. History builds up with every daily run.</div>
+
+<h2>Deepest current discounts</h2>
+<table><tr><th>Product</th><th>Store</th><th class="num">Regular</th><th class="num">Sale</th><th class="num">Discount</th></tr>
+<tr><td><a href="https://lectricebikes.com/products/free-xp-suspension-seat-post-89-value?variant=42044628172878">Suspension Seat Post ($89 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">89 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/free-waterproof-pannier-bag?variant=41464050352206">FREE Waterproof Pannier Bag ($79 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">74 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/xp-suspension-seat-post-89-value?variant=41981767549006">XP Suspension Seat Post ($89 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">89 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/free-xp-step-thru-suspension-seat-post-89-value?variant=41981763059790">Step-Thru Suspension Seat Post ($89 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">89 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/free-lectric-one-frame-bag-99-value?variant=41981747396686">FREE Lectric ONE Frame Bag ($99 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">99 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/free-xpedition-essentials-package?variant=40996675649614">FREE XPedition Essentials Package ($158 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">158 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/free-cargo-package?variant=40996582228046">FREE Cargo Package ($198 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">198 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/free-fast-charger-149-value?variant=43094555525198">FREE Fast Charger ($149 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">149 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/free-tool-kit-49-value?variant=42359092084814">FREE Tool Kit ($49 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">49 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/free-cargo-straps-3-15-value?variant=42359089889358">FREE Cargo Straps (3) ($24 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">24 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://lectricebikes.com/products/free-fishing-rod-holder-59-value?variant=42120174239822">FREE Fishing Rod Holder ($69 Value)</a></td><td>Lectric eBikes</td>
+<td class="num">69 USD</td><td class="num">0 USD</td><td class="num down">−100%</td></tr><tr><td><a href="https://www.statebicycle.com/products/copy-of-patch-hell-ride-high-noon-vol-3-mt-humboldt?variant=32457205874775">Patch:  Hell Ride, High Noon - Vol 3. (Mt. Humboldt)</a></td><td>State Bicycle Co.</td>
+<td class="num">9.99 USD</td><td class="num">0.99 USD</td><td class="num down">−90%</td></tr><tr><td><a href="https://www.statebicycle.com/products/patch-hell-ride-high-noon-vol-2-2015?variant=32457100329047">Patch: Hell Ride High Noon - Vol 2. (2015)</a></td><td>State Bicycle Co.</td>
+<td class="num">9.99 USD</td><td class="num">0.99 USD</td><td class="num down">−90%</td></tr><tr><td><a href="https://lectricebikes.com/products/comfort-pack-step-thru?variant=39717573132366">Step-Thru Comfort Package</a></td><td>Lectric eBikes</td>
+<td class="num">148 USD</td><td class="num">44 USD</td><td class="num down">−70%</td></tr><tr><td><a href="https://lectricebikes.com/products/comfort-pack?variant=39717558517838">XP Comfort Package</a></td><td>Lectric eBikes</td>
+<td class="num">148 USD</td><td class="num">44 USD</td><td class="num down">−70%</td></tr></table>
+
+<p class="muted" style="margin-top:40px">Public catalog data only. Built with Node.js, Supabase, GitHub Actions. Source: this repository.</p>
+</main></body></html>
