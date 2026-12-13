@@ -39,7 +39,7 @@ Shopify /products.json  ──►  normalize variants  ──►  Supabase: vari
 4. Telegram: create a bot with @BotFather, get your chat id
 5. `cp .env.example .env` and fill it in
 6. `npm run check` — verify stores, `npm run dry` — test without writing, `npm run run` — full run
-7. GitHub: add the same values as repository secrets; the workflow runs daily at 00:00 UTC
+7. GitHub: add the same values as repository secrets; the workflow runs daily at 21:23 UTC (GitHub may delay scheduled runs)
 
 ## Stack
 

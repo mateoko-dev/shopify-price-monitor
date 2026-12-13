@@ -7,15 +7,24 @@ export function db() {
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
+const PAGE = 1000; // Supabase's default row limit per request
+
 const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
 
 // Latest known price per variant, used to detect changes.
 export async function lastPrices(client, domain) {
-  const { data, error } = await client
-    .from('variants')
-    .select('variant_id, price, currency')
-    .eq('domain', domain);
-  if (error) throw error;
+  const data = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data: page, error } = await client
+      .from('variants')
+      .select('variant_id, price, currency')
+      .eq('domain', domain)
+      .order('variant_id')
+      .range(from, from + PAGE - 1);
+    if (error) throw error;
+    data.push(...page);
+    if (page.length < PAGE) break;
+  }
   return new Map(data.map((r) => [r.variant_id, r]));
 }
 

@@ -15,9 +15,13 @@ function marketCookie(store) {
 async function getJson(url, store) {
   const headers = { 'User-Agent': UA, Accept: 'application/json' };
   if (store) headers.Cookie = marketCookie(store);
-  const res = await fetch(url, { headers });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return res.json();
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, { headers }).catch((e) => ({ ok: false, status: 0, statusText: e.message }));
+    if (res.ok) return res.json();
+    const retryable = res.status === 0 || res.status === 429 || res.status >= 500;
+    if (!retryable || attempt === 3) throw new Error(`${res.status} ${res.statusText} for ${url}`);
+    await sleep(attempt * 5000);
+  }
 }
 
 // /cart.js reports the currency the store actually served to this request.
@@ -76,5 +80,6 @@ export async function fetchCatalog(store) {
     await sleep(REQUEST_DELAY_MS);
   }
 
-  return { currency, rows };
+  const unique = [...new Map(rows.map((r) => [r.variant_id, r])).values()];
+  return { currency, rows: unique };
 }

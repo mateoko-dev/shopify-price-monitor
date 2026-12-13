@@ -20,8 +20,12 @@ async function fetchAll(table, columns, build = (q) => q) {
 }
 
 const since = new Date(Date.now() - DAYS * 864e5).toISOString();
-const variants = await fetchAll('variants', 'variant_id, store, title, variant_title, url, image, price, compare_at_price, available, currency, last_seen_at');
-const history = await fetchAll('price_history', 'variant_id, price, captured_at', (q) => q.gte('captured_at', since).order('captured_at'));
+const allVariants = await fetchAll('variants', 'variant_id, store, title, variant_title, url, image, price, compare_at_price, available, currency, last_seen_at', (q) => q.order('variant_id'));
+// Products removed from a store stay in the database: keep only those seen in its latest run.
+const latest = {};
+for (const v of allVariants) if (!latest[v.store] || v.last_seen_at > latest[v.store]) latest[v.store] = v.last_seen_at;
+const variants = allVariants.filter((v) => v.last_seen_at === latest[v.store]);
+const history = await fetchAll('price_history', 'variant_id, price, currency, captured_at', (q) => q.gte('captured_at', since).order('captured_at').order('id'));
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const money = (n, cur) => (n == null ? '—' : `${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })} ${cur ?? ''}`);
@@ -35,9 +39,11 @@ for (const h of history) {
 }
 
 const changes = [];
-for (const [id, pts] of series) {
+for (const [id, all] of series) {
   const v = byId.get(id);
-  if (!v || pts.length < 2) continue;
+  if (!v) continue;
+  const pts = all.filter((p) => p.currency === v.currency && Number(p.price) > 0);
+  if (pts.length < 2) continue;
   const first = Number(pts[0].price), last = Number(pts[pts.length - 1].price);
   if (!first || first === last) continue;
   changes.push({ v, first, last, pct: ((last - first) / first) * 100, pts });

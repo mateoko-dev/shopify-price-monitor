@@ -47,7 +47,12 @@ if (DRY) {
   process.exit(0);
 }
 
-await pushToSheet(sheetRows, runAt);
+const failed = (e) => {
+  console.error(e.message);
+  process.exitCode = 1;
+};
+
+await pushToSheet(sheetRows, runAt).catch(failed);
 
 if (drops.length) {
   // Telegram HTML mode rejects raw &, <, > (e.g. "Dropper & Lever Bundle").
@@ -56,7 +61,7 @@ if (drops.length) {
     .sort((a, b) => a.changePct - b.changePct)
     .slice(0, 20)
     .map((d) => `• <a href="${esc(d.url)}">${esc(d.title)}${d.variant_title ? ' — ' + esc(d.variant_title) : ''}</a> (${esc(d.store)}): ${d.oldPrice} → ${d.price} ${d.currency} (${d.changePct.toFixed(1)}%)`);
-  await telegram(`📉 Price drops ≥${ALERT_DROP_PCT}%: ${drops.length}\n\n${lines.join('\n')}`);
+  await telegram(`📉 Price drops ≥${ALERT_DROP_PCT}%: ${drops.length}\n\n${lines.join('\n')}`).catch(failed);
 }
 
 console.log(`Done: ${sheetRows.length} variants, ${drops.length} drops.`);
